@@ -1,0 +1,40 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/typescript-node
+{
+	"name": "Node.js & TypeScript",
+	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	"features": {
+		"ghcr.io/devcontainers/features/common-utils:2": {
+			"installZsh": true,
+			"installOhMyZsh": true,
+			"installOhMyZshConfig": true,
+			"configureZshAsDefaultShell": true
+		},
+		"ghcr.io/devcontainers-extra/features/zsh-plugins:0": {
+			"plugins": "zsh-autosuggestions zsh-syntax-highlighting",
+			"omzPlugins": "https://github.com/zsh-users/zsh-autosuggestions.git https://github.com/zsh-users/zsh-syntax-highlighting.git"
+		},
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
+
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	// "forwardPorts": [],
+
+	// Use 'postCreateCommand' to run commands after the container is created.
+	"postCreateCommand": "npm install -g npm@11.8.0 typescript@5.9.3 && npm i -g @openai/codex && bash -lc \"cat <<'EOF' > /home/node/.zshrc\nZSH_THEME=\\\"robbyrussell\\\"  # Project standard theme\nplugins=(\n    git\n    z\n    zsh-syntax-highlighting\n    zsh-autosuggestions\n    sudo\n    history-substring-search\n    colored-man-pages\n    extract\n    docker\n)\nsource $ZSH/oh-my-zsh.sh\n\n# History settings\nHISTFILE=~/.zsh_history\nHISTSIZE=10000       # Number of history lines kept in memory\nSAVEHIST=20000       # Number of history lines saved to file\nsetopt appendhistory # Append history instead of overwriting\nsetopt sharehistory  # Share history between terminals\nsetopt incappendhistory # Immediately append to history file\nEOF\"",
+
+
+	// Configure tool-specific properties.
+	// "customizations": {},
+
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+	// "remoteUser": "root"
+
+	"remoteEnv": {
+    // ホストの環境変数から注入（コンテナ内に永続保存しない）
+    "OPENAI_API_KEY": "${localEnv:OPENAI_API_KEY}"
+  }
+}
